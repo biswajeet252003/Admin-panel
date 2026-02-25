@@ -1,0 +1,113 @@
+@import "tailwindcss";
+
+*,
+::before,
+::after {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Comprehensive Chart Reset: Remove all frames, borders, and lines */
+.recharts-wrapper,
+.recharts-surface,
+.recharts-background-rect,
+.recharts-cartesian-grid,
+.recharts-cartesian-axis-line,
+.recharts-cartesian-axis-tick-line,
+.recharts-cartesian-axis,
+.recharts-xAxis,
+.recharts-yAxis,
+.recharts-default-tooltip,
+.recharts-tooltip-wrapper,
+canvas,
+svg,
+rect,
+path {
+    outline: none !important;
+    border: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* Force hide all axis and grid lines with extreme specificity */
+svg .recharts-cartesian-grid line,
+svg .recharts-cartesian-axis-line,
+svg .recharts-cartesian-axis-tick-line,
+svg .recharts-xAxis .recharts-cartesian-axis-line,
+svg .recharts-yAxis .recharts-cartesian-axis-line,
+.recharts-rectangle.recharts-tooltip-cursor,
+.recharts-curve.recharts-tooltip-cursor {
+    display: none !important;
+    opacity: 0 !important;
+    stroke: transparent !important;
+    stroke-width: 0 !important;
+    visibility: hidden !important;
+}
+
+/* Target and hide any residual background rectangles inside the SVG */
+.recharts-cartesian-grid-bg,
+.recharts-background-rect,
+.recharts-layer.recharts-cartesian-axis-line {
+    fill: transparent !important;
+    stroke: none !important;
+    display: none !important;
+}
+
+/* Ensure no default focus outlines on interactive chart elements */
+.recharts-wrapper *:focus {
+    outline: none !important;
+}
+
+
+@theme {
+    --font-sans: "Inter", "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --color-primary: #4318FF;
+    --color-secondary: var(--secondary);
+    --color-brand-linear: linear-gradient(135deg, #868CFF 0%, #4318FF 100%);
+    --color-background-body: var(--background-body);
+    --color-background-card: var(--background-card);
+    --color-nav-text: var(--nav-text);
+    --shadow-horizon: 14px 17px 40px 4px rgba(112, 144, 174, 0.08);
+}
+
+@layer base {
+    :root {
+        --background-body: #F4F7FE;
+        --background-card: #FFFFFF;
+        --nav-text: #1B254B;
+        --secondary: #707EAE;
+    }
+}
+
+@layer base {
+    body {
+        @apply font-sans antialiased text-secondary bg-background-body;
+        width: 100%;
+        max-width: 100vw;
+        letter-spacing: -0.02em;
+    }
+}
+
+@layer components {
+    .horizon-card {
+        @apply bg-background-card rounded-[20px] border-none p-5 transition-all duration-200;
+        box-shadow: var(--shadow-horizon);
+    }
+
+    .horizon-icon-box {
+        @apply w-14 h-14 rounded-full flex items-center justify-center bg-background-body text-primary;
+    }
+}
+
+html {
+    scroll-behavior: smooth;
+}
